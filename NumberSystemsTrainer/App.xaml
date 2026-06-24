@@ -1,0 +1,10 @@
+﻿<Application x:Class="NumberSystemsTrainer.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:NumberSystemsTrainer"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <FontFamily x:Key="Header_text">F:\2курс\практика(\NumberSystemsTrainer\NumberSystemsTrainer\Fonts\#WDXL Lubrifont SC</FontFamily>
+        <FontFamily x:Key="Background_text">F:\2курс\практика(\NumberSystemsTrainer\NumberSystemsTrainer\Fonts\#Pixelify Sans</FontFamily>
+    </Application.Resources>
+</Application>

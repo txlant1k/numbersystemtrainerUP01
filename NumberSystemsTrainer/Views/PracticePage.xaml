@@ -1,0 +1,120 @@
+﻿<Page x:Class="NumberSystemsTrainer.Views.PracticePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:NumberSystemsTrainer.Views"
+      mc:Ignorable="d" 
+      Loaded="Page_Loaded"
+      d:DesignHeight="1080" d:DesignWidth="1920"
+      Title="PracticePage">
+
+    <Page.Resources>
+        <Style x:Key="BackButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#61B4CF"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Width" Value="110"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" 
+                                Background="{TemplateBinding Background}" 
+                                BorderBrush="#61B4CF" 
+                                BorderThickness="1.5" 
+                                CornerRadius="18">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#61B4CF"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="White"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PracticeAnswerButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#61B4CF"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Height" Value="55"/>
+            <Setter Property="Margin" Value="0,0,0,12"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="btnBorder" Background="{TemplateBinding Background}" CornerRadius="14">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="btnBorder" Property="Background" Value="#06799F"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Page.Resources>
+
+    <Grid Margin="40,30">
+        <TextBlock x:Name="TxtQuestionProgress" Text="Вопрос 1 из 5" FontSize="32" Foreground="#02435A" FontWeight="Bold" 
+                   HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,10,20,0" FontFamily="{StaticResource Header_text}"/>
+
+        <Grid HorizontalAlignment="Center" VerticalAlignment="Center" Width="700">
+
+            <Border x:Name="QuestionCard" Background="#FFC485" CornerRadius="25" Padding="45" Visibility="Visible">
+                <Border.Effect>
+                    <DropShadowEffect Color="Black" Direction="270" ShadowDepth="6" Opacity="0.2" BlurRadius="30"/>
+                </Border.Effect>
+
+                <StackPanel>
+                    <TextBlock x:Name="TxtQuestionText" Text="Загрузка вопроса..." 
+                               FontSize="20" Foreground="#02435A" FontWeight="Bold" HorizontalAlignment="Center" TextAlignment="Center" Margin="0,0,0,30" TextWrapping="Wrap"/>
+
+                    <StackPanel x:Name="AnswersContainer">
+                        <Button x:Name="BtnAnswer1" Content="Вариант 1" Style="{StaticResource PracticeAnswerButtonStyle}" Click="AnswerButton_Click"/>
+                        <Button x:Name="BtnAnswer2" Content="Вариант 2" Style="{StaticResource PracticeAnswerButtonStyle}" Click="AnswerButton_Click"/>
+                        <Button x:Name="BtnAnswer3" Content="Вариант 3" Style="{StaticResource PracticeAnswerButtonStyle}" Click="AnswerButton_Click"/>
+                        <Button x:Name="BtnAnswer4" Content="Вариант 4" Style="{StaticResource PracticeAnswerButtonStyle}" Click="AnswerButton_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border x:Name="ResultCard" Background="#02435A" CornerRadius="25" Padding="45" Visibility="Collapsed">
+                <Border.Effect>
+                    <DropShadowEffect Color="Black" Direction="270" ShadowDepth="8" Opacity="0.3" BlurRadius="40"/>
+                </Border.Effect>
+
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock Text="🏁 Практика завершена!" FontSize="26" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" Margin="0,0,0,15"/>
+                    <TextBlock x:Name="TxtFinalScore" Text="Ваш результат: 0 из 0" FontSize="20" Foreground="#FFC485" HorizontalAlignment="Center" Margin="0,0,0,30" TextAlignment="Center"/>
+
+                    <Button Content="Вернуться в главное меню" Width="260" Height="50" Background="#2ECC71" Foreground="White" FontWeight="Bold" FontSize="16" Click="ToMenu_Click" Cursor="Hand">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border Background="{TemplateBinding Background}" CornerRadius="12">
+                                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                </StackPanel>
+            </Border>
+
+        </Grid>
+    </Grid>
+</Page>

@@ -1,0 +1,50 @@
+[
+  {
+    "email": "dema@mail.ru",
+    "passwordHash": "07f1e623c4b0152bdafa4f8e689b1021c5c9c8bb7819ff214c53a84c9da16fd8",
+    "salt": "JmnWy78zkV02VkuNqWh31Q==",
+    "id": 1
+  },
+  {
+    "email": "timon@mail.petux",
+    "passwordHash": "20dcd16e3ed061007e26d17ddbd2ee7d2cd7eadf2a0d9c8cc724174c9af87d21",
+    "salt": "cCY7/ZF0OjHhxpZPHtEIJw==",
+    "id": 2
+  },
+  {
+    "email": "foroge@mail.com",
+    "passwordHash": "711a2d1e1e0acf243a034cf00fe8af42a9a509d782eb2880574cee0c20f7b7ae",
+    "salt": "Q39g/XyxwYPbpix53JcCag==",
+    "id": 3
+  },
+  {
+    "email": "mishanya@mail.ru",
+    "passwordHash": "e0bb1c1a663a9feffd604faf47420eb2dffa65c3c80f40e283fbcd6057337cc2",
+    "salt": "rcxH3dnu8QTMKoUrNYZ0wQ==",
+    "id": 4
+  },
+  {
+    "email": "sixseven@foroge.fork",
+    "passwordHash": "70f00622cba86b1b8737b4f3f4a004bdffdbfc39b3460d46820dfbc346fec8ff",
+    "salt": "Eg/c5e1SQ1VAfwi9WWJrkg==",
+    "id": 5
+  },
+  {
+    "email": "dimabrawl@mail.ru",
+    "passwordHash": "d11fee14bdf904e85b01cc39ab66f0bff348cbd0bff15bfaa2c062bd17f9f669",
+    "salt": "ni2P+I0P2+aZTYixA8hDQw==",
+    "id": 6
+  },
+  {
+    "email": "dimasbrawl@gmail.com",
+    "passwordHash": "b59b5113e1aa3af82752f36f4b5d64cfeaa85f7f63bb1d40720c004c766c2417",
+    "salt": "l/+yO/jfZWRU3m2tuCD74w==",
+    "id": 7
+  },
+  {
+    "email": "gr@mail.ru",
+    "passwordHash": "668a655122ad887e580ba3b1ff9a13bae5d0df90f68d7b777a6ab69b7e00346e",
+    "salt": "kJiDNDwTEN81k4qmpF73kQ==",
+    "id": 8
+  }
+]
