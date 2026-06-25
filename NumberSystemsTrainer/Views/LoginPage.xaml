@@ -1,4 +1,9 @@
-﻿<Page x:Class="NumberSystemsTrainer.Views.LoginPage"
+﻿<!--
+    LoginPage.xaml
+    Страница авторизации пользователя.
+    Содержит форму входа с полями email и паролем, а также описательный блок.
+-->
+<Page x:Class="NumberSystemsTrainer.Views.LoginPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -10,7 +15,10 @@
       Title="LoginPage">
 
     <Page.Resources>
-        <!-- Стиль для динамической кнопки "Назад" в шапке -->
+        <!-- 
+            Стиль для кнопки возврата в заголовке окна.
+            Используется для единообразного оформления навигационных кнопок.
+        -->
         <Style x:Key="BackButtonStyle" TargetType="Button">
             <Setter Property="Background" Value="#61B4CF"/>
             <Setter Property="Foreground" Value="White"/>
@@ -42,46 +50,50 @@
     </Page.Resources>
 
     <Grid>
-        <!-- Разделение экрана на две рабочие зоны -->
+        <!-- 
+            Разделение экрана на две колонки:
+            Левая - форма входа, правая - информационный блок
+        -->
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="1.1*"></ColumnDefinition>
             <ColumnDefinition Width="0.9*"></ColumnDefinition>
         </Grid.ColumnDefinitions>
 
-        <!-- Левая часть окна -->
+        <!-- ========== ЛЕВАЯ ЧАСТЬ: ФОРМА ВХОДА ========== -->
         <Border Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center" 
                 Background="#FFC485" CornerRadius="30" Padding="50,60">
             <Border.Effect>
+                <!-- Тень для визуального выделения формы -->
                 <DropShadowEffect Color="Black" Direction="270" ShadowDepth="8" Opacity="0.25" BlurRadius="60"/>
             </Border.Effect>
 
-            <!-- Комфортная увеличенная ширина формы -->
             <StackPanel Width="440">
+                <!-- Заголовок формы -->
                 <TextBlock FontFamily="{StaticResource Header_text}" Text="Авторизация" FontSize="48"
                            TextAlignment="Center" Foreground="#06799F" Margin="0,0,0,40" FontWeight="Bold" />
 
-                <!-- ПОЛЕ: ПОЧТА -->
+                <!-- Поле ввода email -->
                 <TextBlock Text="Электронная почта" FontSize="16" Foreground="#06799F" FontWeight="SemiBold" Margin="0,0,0,10"/>
                 <Border Background="White" CornerRadius="12" Height="52" Margin="0,0,0,30">
                     <TextBox x:Name="EmailInput" Background="Transparent" BorderThickness="0"
                              VerticalContentAlignment="Center" Padding="18,0" FontSize="16" Foreground="#02435A"/>
                 </Border>
 
-                <!-- ПОЛЕ: ПАРОЛЬ -->
+                <!-- Поле ввода пароля с возможностью показать/скрыть -->
                 <TextBlock Text="Пароль" FontSize="16" Foreground="#06799F" FontWeight="SemiBold" Margin="0,0,0,10"/>
                 <Grid Margin="0,0,0,50">
                     <Border Background="White" CornerRadius="12" Height="52">
                         <Grid>
-                            <!-- PasswordBox -->
+                            <!-- Скрытое поле пароля (с маскировкой) -->
                             <PasswordBox x:Name="HiddenPasswordInput" Background="Transparent" BorderThickness="0" 
                                          VerticalContentAlignment="Center" Padding="18,0,55,0" FontSize="16" Foreground="#02435A"/>
 
-                            <!-- Textbox -->
+                            <!-- Открытое поле пароля (видимый текст) -->
                             <TextBox x:Name="RevealedPasswordInput" Background="Transparent" BorderThickness="0" 
                                      VerticalContentAlignment="Center" Padding="18,0,55,0" FontSize="16" Foreground="#02435A" 
                                      Visibility="Collapsed"/>
 
-                            <!-- Кнопка-глазик -->
+                            <!-- Кнопка переключения видимости пароля (глазик) -->
                             <Button x:Name="TogglePasswordButton" Width="38" Height="38" HorizontalAlignment="Right" Margin="0,0,10,0"
                                     Cursor="Hand" Click="TogglePassword_Click">
                                 <Button.Style>
@@ -107,14 +119,13 @@
                     </Border>
                 </Grid>
 
-                <!-- Кнопка Войти -->
+                <!-- Кнопка входа -->
                 <Button Content="Войти" Height="54" FontSize="20" FontWeight="Bold" Click="Login_Click">
                     <Button.Style>
                         <Style TargetType="Button">
                             <Setter Property="Background" Value="#024E68"/>
                             <Setter Property="Foreground" Value="White"/>
                             <Setter Property="Cursor" Value="Hand"/>
-
                             <Setter Property="Template">
                                 <Setter.Value>
                                     <ControlTemplate TargetType="Button">
@@ -126,7 +137,6 @@
                                             </Border.Effect>
                                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                         </Border>
-
                                         <ControlTemplate.Triggers>
                                             <Trigger Property="IsMouseOver" Value="True">
                                                 <Setter TargetName="border" Property="Background" Value="#61B4CF"/>
@@ -145,6 +155,7 @@
                     </Button.Style>
                 </Button>
 
+                <!-- Ссылка на страницу регистрации -->
                 <TextBlock TextAlignment="Center" Margin="0,20,0,0" FontSize="15">
                     <Run Text="Нет аккаунта? " Foreground="#06799F"/>
                     <Hyperlink Click="GoToRegister_Click" Foreground="#024E68" TextDecorations="None">
@@ -153,12 +164,15 @@
                 </TextBlock>
             </StackPanel>
         </Border>
+
+        <!-- Информационный блок -->
         <Border Grid.Column="1" 
                 Background="#61B4CF" 
                 HorizontalAlignment="Stretch" 
                 VerticalAlignment="Stretch" 
-                CornerRadius="50,0,0,50"  >
+                CornerRadius="50,0,0,50">
             <Border.Effect>
+                <!-- Тень для отделения информационного блока -->
                 <DropShadowEffect Opacity="0.3" BlurRadius="30" Direction="180" ShadowDepth="4"/>
             </Border.Effect>
 
@@ -170,7 +184,7 @@
                                FontSize="42" Foreground="White" FontWeight="Bold" 
                                TextWrapping="Wrap" Margin="0,0,0,25"/>
 
-                    <!-- Текстовый блок описания -->
+                    <!-- Описание возможностей приложения -->
                     <TextBlock Text="Интерактивная платформа для быстрого и понятного освоения перевода чисел. Переводите между двоичной, восьмеричной, десятичной и шестнадцатеричной системами, проходите тестирование и отслеживайте свой личный прогресс в реальном времени." 
                                FontSize="18" Foreground="#02435A" FontWeight="Medium" LineHeight="26"
                                TextWrapping="Wrap" Opacity="0.9"/>

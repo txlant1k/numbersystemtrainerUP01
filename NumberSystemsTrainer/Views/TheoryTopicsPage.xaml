@@ -1,3 +1,8 @@
+<!--
+    TheoryTopicsPage.xaml
+    Страница со списком доступных тем теории.
+    Отображает темы в виде сетки с возможностью перехода к содержимому выбранной темы.
+-->
 <Page x:Class="NumberSystemsTrainer.Views.TheoryTopicsPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -10,6 +15,7 @@
       Title="TheoryTopicsPage">
 
     <Page.Resources>
+        <!-- Стиль для кнопки возврата в заголовке окна -->
         <Style x:Key="BackButtonStyle" TargetType="Button">
             <Setter Property="Background" Value="#61B4CF"/>
             <Setter Property="Foreground" Value="White"/>
@@ -41,6 +47,7 @@
     </Page.Resources>
 
     <Grid Margin="40,30">
+        <!-- Основная карточка со списком тем -->
         <Border Background="#FFC485" CornerRadius="25" Padding="40"
                 MaxWidth="1100" HorizontalAlignment="Center" VerticalAlignment="Center">
             <Border.Effect>
@@ -48,17 +55,23 @@
             </Border.Effect>
 
             <StackPanel>
+                <!-- Заголовок страницы -->
                 <TextBlock Text="Выберите тему" FontSize="32" Foreground="#02435A" FontWeight="Bold"
                            FontFamily="{StaticResource Header_text}" TextAlignment="Center" Margin="0,0,0,25"/>
 
+                <!-- Контейнер для отображения списка тем -->
                 <ItemsControl x:Name="TopicsListBox" Background="Transparent">
+                    <!-- Сетка 2x3 для равномерного расположения карточек -->
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
                             <UniformGrid Rows="2" Columns="3"/>
                         </ItemsPanelTemplate>
                     </ItemsControl.ItemsPanel>
+
+                    <!-- Шаблон отображения каждой темы -->
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
+                            <!-- Карточка темы с обработчиком клика -->
                             <Border CornerRadius="12"
                                     Margin="8" Padding="15,20" Cursor="Hand"
                                     MinWidth="200" BorderBrush="#61B4CF" BorderThickness="1"
@@ -74,8 +87,10 @@
                                     </Style>
                                 </Border.Style>
                                 <StackPanel>
+                                    <!-- Название темы -->
                                     <TextBlock Text="{Binding Title}" FontSize="18"
                                                FontWeight="Bold" Foreground="White" TextWrapping="Wrap"/>
+                                    <!-- Краткое описание темы -->
                                     <TextBlock Text="{Binding Description}" FontSize="13"
                                                Foreground="#FFC485" Margin="0,5,0,0" TextWrapping="Wrap"/>
                                 </StackPanel>

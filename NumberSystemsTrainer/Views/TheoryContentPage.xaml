@@ -1,3 +1,8 @@
+<!--
+    TheoryContentPage.xaml
+    Страница отображения теоретического материала по выбранной теме.
+    Содержит заголовок, основной контент с поддержкой изображений и кнопки навигации.
+-->
 <Page x:Class="NumberSystemsTrainer.Views.TheoryContentPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -10,6 +15,7 @@
       Title="TheoryContentPage">
 
     <Page.Resources>
+        <!-- Стиль для кнопки возврата в заголовке окна -->
         <Style x:Key="BackButtonStyle" TargetType="Button">
             <Setter Property="Background" Value="#61B4CF"/>
             <Setter Property="Foreground" Value="White"/>
@@ -35,6 +41,7 @@
             </Setter>
         </Style>
 
+        <!-- Стиль ползунка скролла для кастомизации внешнего вида -->
         <Style x:Key="CustomScrollThumb" TargetType="Thumb">
             <Setter Property="Template">
                 <Setter.Value>
@@ -51,6 +58,7 @@
             </Setter>
         </Style>
 
+        <!-- Кастомный стиль ScrollViewer с вертикальным скроллом -->
         <Style x:Key="CustomScrollViewerStyle" TargetType="ScrollViewer">
             <Setter Property="Template">
                 <Setter.Value>
@@ -90,7 +98,9 @@
         </Style>
     </Page.Resources>
 
+    <!-- Основной контейнер страницы -->
     <Grid Margin="40,30">
+        <!-- Карточка с теоретическим материалом -->
         <Border Background="#FFC485" CornerRadius="25" Padding="40" MaxWidth="900" HorizontalAlignment="Center" VerticalAlignment="Center">
             <Border.Effect>
                 <DropShadowEffect Color="Black" Direction="270" ShadowDepth="8" Opacity="0.25" BlurRadius="40"/>
@@ -103,14 +113,18 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
 
+                <!-- Заголовок темы -->
                 <TextBlock x:Name="TheoryTitle" Grid.Row="0" Text="Загрузка..." FontFamily="{StaticResource Header_text}"
                            FontSize="28" Foreground="#02435A" FontWeight="Bold" TextWrapping="Wrap" Margin="0,0,0,20"/>
 
+                <!-- Контейнер с прокруткой для основного содержимого -->
                 <ScrollViewer Grid.Row="1" Style="{StaticResource CustomScrollViewerStyle}" VerticalScrollBarVisibility="Auto" Margin="0,0,0,20" MaxHeight="500">
                     <StackPanel x:Name="ContentContainer"/>
                 </ScrollViewer>
 
+                <!-- Панель действий (кнопки внизу) -->
                 <StackPanel Grid.Row="2" x:Name="ActionPanel" Orientation="Horizontal" HorizontalAlignment="Right">
+                    <!-- Кнопка подтверждения прочтения -->
                     <Button x:Name="BtnRead" Content="✔ Я ознакомился" Width="180" Height="45" Background="#2ECC71"
                             Foreground="White" FontWeight="Bold" FontSize="15" Click="BtnRead_Click" Margin="0,0,15,0" Cursor="Hand">
                         <Button.Style>
@@ -136,6 +150,7 @@
                         </Button.Style>
                     </Button>
 
+                    <!-- Кнопка перехода к практике (появляется после прочтения) -->
                     <Button x:Name="BtnPractice" Content="🚀 К практике" Width="180" Height="45" Background="#02435A"
                             Foreground="White" FontWeight="Bold" FontSize="15" Visibility="Collapsed" Click="BtnPractice_Click" Cursor="Hand">
                         <Button.Style>

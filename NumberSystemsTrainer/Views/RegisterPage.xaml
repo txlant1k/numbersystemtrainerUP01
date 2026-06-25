@@ -1,4 +1,9 @@
-﻿<Page x:Class="NumberSystemsTrainer.Views.RegisterPage"
+﻿<!--
+    RegisterPage.xaml
+    Страница регистрации нового пользователя.
+    Содержит форму с полями email, пароль и подтверждение пароля.
+-->
+<Page x:Class="NumberSystemsTrainer.Views.RegisterPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -8,8 +13,9 @@
       Loaded="Page_Loaded"
       d:DesignHeight="1080" d:DesignWidth="1920"
       Title="RegisterPage">
-    <!-- Стиль для кнопки назад -->
-        <Page.Resources>
+
+    <Page.Resources>
+        <!-- Стиль для кнопки возврата в заголовке окна -->
         <Style x:Key="BackButtonStyle" TargetType="Button">
             <Setter Property="Background" Value="#61B4CF"/>
             <Setter Property="Foreground" Value="White"/>
@@ -38,8 +44,9 @@
                 </Setter.Value>
             </Setter>
         </Style>
-        <!-- Стиль для иконки глазика-->
-            <Style x:Key="EyeButtonStyle" TargetType="Button">
+
+        <!-- Стиль для кнопки переключения видимости пароля (глазик) -->
+        <Style x:Key="EyeButtonStyle" TargetType="Button">
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Width" Value="38"/>
@@ -58,84 +65,90 @@
             </Setter>
         </Style>
     </Page.Resources>
-    <!-- Разделение экрана на две части -->
+
+    <!-- Разделение экрана на две колонки: форма регистрации и информационный блок -->
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="1.1*"></ColumnDefinition>
             <ColumnDefinition Width="0.9*"></ColumnDefinition>
         </Grid.ColumnDefinitions>
-    <!-- Карточка для окна входа-->
+
+        <!-- Левая часть: форма регистрации -->
         <Border Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center" 
                 Background="#FFC485" CornerRadius="30" Padding="50,45">
             <Border.Effect>
                 <DropShadowEffect Color="Black" Direction="270" ShadowDepth="8" Opacity="0.25" BlurRadius="60"/>
             </Border.Effect>
-        <!--Форма входа-->
-                <StackPanel Width="440">
-                <!-- Заголовок -->
-                    <TextBlock FontFamily="{StaticResource Header_text}" Text="Регистрация" FontSize="48"
+
+            <StackPanel Width="440">
+                <!-- Заголовок формы -->
+                <TextBlock FontFamily="{StaticResource Header_text}" Text="Регистрация" FontSize="48"
                            TextAlignment="Center" Foreground="#06799F" Margin="0,0,0,30" FontWeight="Bold" />
-                <!-- Ввод электронной почты-->
+
+                <!-- Поле ввода email -->
                 <TextBlock Text="Введите электронную почту" FontSize="15" Foreground="#06799F" FontWeight="SemiBold" Margin="0,0,0,8"/>
                 <Border Background="White" CornerRadius="12" Height="52" Margin="0,0,0,20">
                     <TextBox x:Name="LoginInput" Background="Transparent" BorderThickness="0" 
                              VerticalContentAlignment="Center" Padding="18,0" FontSize="16" Foreground="#02435A"/>
                 </Border>
 
+                <!-- Поле ввода пароля -->
                 <TextBlock Text="Введите пароль" FontSize="15" Foreground="#06799F" FontWeight="SemiBold" Margin="0,0,0,8"/>
                 <Grid Margin="0,0,0,20">
                     <Border Background="White" CornerRadius="12" Height="52">
                         <Grid>
+                            <!-- Скрытое поле пароля (с маскировкой) -->
                             <PasswordBox x:Name="HiddenPasswordInput" Background="Transparent" BorderThickness="0" 
                                          VerticalContentAlignment="Center" Padding="18,0,55,0" FontSize="16" Foreground="#02435A"/>
 
+                            <!-- Открытое поле пароля (видимый текст) -->
                             <TextBox x:Name="RevealedPasswordInput" Background="Transparent" BorderThickness="0" 
                                      VerticalContentAlignment="Center" Padding="18,0,55,0" FontSize="16" Foreground="#02435A" 
                                      Visibility="Collapsed"/>
 
+                            <!-- Кнопка переключения видимости пароля -->
                             <Button x:Name="TogglePasswordButton" Style="{StaticResource EyeButtonStyle}" Content="👁" Click="TogglePassword_Click"/>
                         </Grid>
                     </Border>
                 </Grid>
 
+                <!-- Поле подтверждения пароля -->
                 <TextBlock Text="Повторите пароль" FontSize="15" Foreground="#06799F" FontWeight="SemiBold" Margin="0,0,0,8"/>
                 <Grid Margin="0,0,0,40">
                     <Border Background="White" CornerRadius="12" Height="52">
                         <Grid>
+                            <!-- Скрытое поле подтверждения пароля -->
                             <PasswordBox x:Name="HiddenRepeatPasswordInput" Background="Transparent" BorderThickness="0" 
                                          VerticalContentAlignment="Center" Padding="18,0,55,0" FontSize="16" Foreground="#02435A"/>
 
+                            <!-- Открытое поле подтверждения пароля -->
                             <TextBox x:Name="RevealedRepeatPasswordInput" Background="Transparent" BorderThickness="0" 
                                      VerticalContentAlignment="Center" Padding="18,0,55,0" FontSize="16" Foreground="#02435A" 
                                      Visibility="Collapsed"/>
 
+                            <!-- Кнопка переключения видимости подтверждения пароля -->
                             <Button x:Name="ToggleRepeatPasswordButton" Style="{StaticResource EyeButtonStyle}" Content="👁" Click="ToggleRepeatPassword_Click"/>
                         </Grid>
                     </Border>
                 </Grid>
 
+                <!-- Кнопка регистрации -->
                 <Button Content="Зарегистрироваться" Height="54" FontSize="20" FontWeight="Bold" Click="Register_Click">
                     <Button.Style>
                         <Style TargetType="Button">
                             <Setter Property="Background" Value="White"/>
                             <Setter Property="Foreground" Value="#024E68"/>
                             <Setter Property="Cursor" Value="Hand"/>
-
                             <Setter Property="Template">
                                 <Setter.Value>
                                     <ControlTemplate TargetType="Button">
                                         <Border x:Name="border" Background="{TemplateBinding Background}" 
-                            BorderBrush="#024E68" BorderThickness="2" CornerRadius="32">
+                                                BorderBrush="#024E68" BorderThickness="2" CornerRadius="32">
                                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                             <Border.Effect>
-                                                <DropShadowEffect Color="Black"
-                                Direction="270"
-                                ShadowDepth="3"
-                                Opacity="0.7"
-                                BlurRadius="60"/>
+                                                <DropShadowEffect Color="Black" Direction="270" ShadowDepth="3" Opacity="0.7" BlurRadius="60"/>
                                             </Border.Effect>
                                         </Border>
-
                                         <ControlTemplate.Triggers>
                                             <Trigger Property="IsMouseOver" Value="True">
                                                 <Setter TargetName="border" Property="Background" Value="#61B4CF"/>
@@ -150,6 +163,7 @@
                     </Button.Style>
                 </Button>
 
+                <!-- Ссылка на страницу входа -->
                 <TextBlock TextAlignment="Center" Margin="0,20,0,0" FontSize="15">
                     <Run Text="Есть аккаунт? " Foreground="#06799F"/>
                     <Hyperlink Click="GoToLogin_Click" Foreground="#024E68" TextDecorations="None">
@@ -159,6 +173,7 @@
             </StackPanel>
         </Border>
 
+        <!-- Правая часть: информационный блок с описанием тренажера -->
         <Border Grid.Column="1" 
                 Background="#61B4CF" 
                 HorizontalAlignment="Stretch" 

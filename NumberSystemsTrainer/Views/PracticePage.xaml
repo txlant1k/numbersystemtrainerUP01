@@ -1,4 +1,9 @@
-﻿<Page x:Class="NumberSystemsTrainer.Views.PracticePage"
+﻿<!--
+    PracticePage.xaml
+    Страница практических заданий (тестирование) по выбранной теме.
+    Отображает вопросы с вариантами ответов и показывает результат после завершения.
+-->
+<Page x:Class="NumberSystemsTrainer.Views.PracticePage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -10,6 +15,9 @@
       Title="PracticePage">
 
     <Page.Resources>
+        <!--
+            Стиль для кнопки возврата в заголовке окна.
+        -->
         <Style x:Key="BackButtonStyle" TargetType="Button">
             <Setter Property="Background" Value="#61B4CF"/>
             <Setter Property="Foreground" Value="White"/>
@@ -39,6 +47,10 @@
             </Setter>
         </Style>
 
+        <!--
+            Стиль для кнопок вариантов ответов.
+            Определяет единый внешний вид всех кнопок с вариантами.
+        -->
         <Style x:Key="PracticeAnswerButtonStyle" TargetType="Button">
             <Setter Property="Background" Value="#61B4CF"/>
             <Setter Property="Foreground" Value="White"/>
@@ -65,11 +77,13 @@
     </Page.Resources>
 
     <Grid Margin="40,30">
+        <!-- Индикатор прогресса в правом верхнем углу -->
         <TextBlock x:Name="TxtQuestionProgress" Text="Вопрос 1 из 5" FontSize="32" Foreground="#02435A" FontWeight="Bold" 
                    HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,10,20,0" FontFamily="{StaticResource Header_text}"/>
 
         <Grid HorizontalAlignment="Center" VerticalAlignment="Center" Width="700">
 
+            <!-- Карточка с вопросом и вариантами ответов -->
             <Border x:Name="QuestionCard" Background="#FFC485" CornerRadius="25" Padding="45" Visibility="Visible">
                 <Border.Effect>
                     <DropShadowEffect Color="Black" Direction="270" ShadowDepth="6" Opacity="0.2" BlurRadius="30"/>
@@ -79,6 +93,7 @@
                     <TextBlock x:Name="TxtQuestionText" Text="Загрузка вопроса..." 
                                FontSize="20" Foreground="#02435A" FontWeight="Bold" HorizontalAlignment="Center" TextAlignment="Center" Margin="0,0,0,30" TextWrapping="Wrap"/>
 
+                    <!-- Контейнер для кнопок с вариантами ответов -->
                     <StackPanel x:Name="AnswersContainer">
                         <Button x:Name="BtnAnswer1" Content="Вариант 1" Style="{StaticResource PracticeAnswerButtonStyle}" Click="AnswerButton_Click"/>
                         <Button x:Name="BtnAnswer2" Content="Вариант 2" Style="{StaticResource PracticeAnswerButtonStyle}" Click="AnswerButton_Click"/>
@@ -88,6 +103,7 @@
                 </StackPanel>
             </Border>
 
+            <!-- Карточка с результатами после завершения теста -->
             <Border x:Name="ResultCard" Background="#02435A" CornerRadius="25" Padding="45" Visibility="Collapsed">
                 <Border.Effect>
                     <DropShadowEffect Color="Black" Direction="270" ShadowDepth="8" Opacity="0.3" BlurRadius="40"/>
@@ -97,6 +113,7 @@
                     <TextBlock Text="🏁 Практика завершена!" FontSize="26" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" Margin="0,0,0,15"/>
                     <TextBlock x:Name="TxtFinalScore" Text="Ваш результат: 0 из 0" FontSize="20" Foreground="#FFC485" HorizontalAlignment="Center" Margin="0,0,0,30" TextAlignment="Center"/>
 
+                    <!-- Кнопка возврата в главное меню -->
                     <Button Content="Вернуться в главное меню" Width="260" Height="50" Background="#2ECC71" Foreground="White" FontWeight="Bold" FontSize="16" Click="ToMenu_Click" Cursor="Hand">
                         <Button.Style>
                             <Style TargetType="Button">
